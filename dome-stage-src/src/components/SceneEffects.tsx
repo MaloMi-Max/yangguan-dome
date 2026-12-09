@@ -65,8 +65,14 @@ export function SceneEffects({ reflections }: SceneEffectsProps) {
     ssrPass.enabled = reflections;
   }, [ssrPass, reflections]);
 
-  useFrame((_, delta) => {
-    if (!gl.xr.isPresenting) composer.render(delta);
+  useFrame((state, delta) => {
+    if (gl.xr.isPresenting) {
+      // Post-processing is skipped in immersive mode; render the raw XR frame
+      // ourselves because our priority-1 subscription owns rendering.
+      gl.render(scene, state.camera);
+      return;
+    }
+    composer.render(delta);
   }, 1);
 
   useEffect(
