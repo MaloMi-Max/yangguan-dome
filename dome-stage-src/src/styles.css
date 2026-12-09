@@ -834,3 +834,36 @@ select, input[type="file"] { width: 100%; min-height: 42px; margin-top: 9px; pad
     text-align: left;
   }
 }
+
+.vr-launch {
+  position: absolute;
+  z-index: 9;
+  left: 16px;
+  bottom: 58px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(94, 234, 212, 0.55);
+  border-radius: 10px;
+  color: #061013;
+  background: #5eead4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.vr-launch:hover {
+  background: #8cf4e4;
+  border-color: #8cf4e4;
+}
+
+.vr-launch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #061013;
+  box-shadow: 0 0 8px rgba(6, 16, 19, 0.55);
+}

@@ -429,6 +429,13 @@ export function App() {
             videoMuted={!audioUnlocked || audioMuted}
           />
 
+          {capabilities?.immersiveVr && (
+            <button type="button" className="vr-launch" onClick={() => void xrStore.enterVR()}>
+              <span className="vr-launch-dot" aria-hidden="true" />
+              Enter VR
+            </button>
+          )}
+
           <div className="viewport-note">
             <span>Drag to orbit · wheel to dolly</span>
             <span>Three.js · SSR floor · Bloom</span>
